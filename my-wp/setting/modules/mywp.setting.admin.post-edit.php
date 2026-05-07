@@ -133,7 +133,7 @@ final class MywpSettingScreenAdminPostEdit extends MywpAbstractSettingModule {
 
     if( empty( $current_setting_post_type ) ) {
 
-      printf( __( '%1$s: %2$s is not found.' , 'my-wp' ) , __( 'Invalid Post Type' , 'my-wp' ) , $current_setting_post_type_id );
+      printf( __( '%1$s: %2$s is not found.' , 'my-wp' ) , __( 'Invalid Post Type' , 'my-wp' ) , esc_html( $current_setting_post_type_id ) );
 
       return false;
 
@@ -261,7 +261,7 @@ final class MywpSettingScreenAdminPostEdit extends MywpAbstractSettingModule {
               <?php $val = $setting_data['post_updated_messages'][ $update_message_key ]; ?>
             <?php endif; ?>
             <tr>
-              <th><?php echo $update_message['title']; ?></th>
+              <th><?php echo esc_html( $update_message['title'] ); ?></th>
               <td>
                 <label>
                   <input type="text" name="mywp[data][post_updated_messages][<?php echo esc_attr( $update_message_key ); ?>]" class="<?php echo esc_attr( $update_message_key ); ?> large-text" value="<?php echo esc_attr( $val ); ?>" placeholder="<?php echo esc_attr( $update_message['message'] ); ?>" />
