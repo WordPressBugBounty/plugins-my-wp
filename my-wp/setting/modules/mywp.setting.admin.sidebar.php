@@ -760,28 +760,6 @@ final class MywpSettingScreenAdminSidebar extends MywpAbstractSettingModule {
     #setting-screen-sidebar-item-icons {
       display: none;
     }
-    .setting-screen-sidebar-item-icons .available-icon-title {
-      font-weight: bold;
-      margin: 0 0 10px 0;
-      padding: 0;
-    }
-    .setting-screen-sidebar-item-icons ul {
-      margin: 0 0 30px 0;
-      padding: 0;
-    }
-    .setting-screen-sidebar-item-icons ul li {
-      margin: 4px;
-      padding: 0;
-      display: inline-block;
-    }
-    .wp-core-ui .setting-screen-sidebar-item-icons ul li.current button {
-      background: #F49C31;
-      border-color: #F49C31;
-      color: #fff;
-    }
-    .setting-screen-sidebar-item-icons ul li button .dashicons-before:before {
-      padding-top: 3px;
-    }
     </style>
     <?php
 
@@ -1510,7 +1488,7 @@ final class MywpSettingScreenAdminSidebar extends MywpAbstractSettingModule {
 
       <input type="hidden" class="change-icon-sidebar-item-id" value="" />
 
-      <div class="setting-screen-sidebar-item-icons">
+      <div class="setting-screen-item-icons">
 
         <div class="icons-wp">
 

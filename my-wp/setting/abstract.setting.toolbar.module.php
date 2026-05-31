@@ -140,7 +140,6 @@ abstract class MywpAbstractSettingToolbarModule extends MywpAbstractSettingModul
 
   }
 
-
   public static function mywp_setting_print_item_content( $item ) {
 
     if( empty( $item ) ) {
@@ -802,28 +801,6 @@ abstract class MywpAbstractSettingToolbarModule extends MywpAbstractSettingModul
     }
     #setting-screen-toolbar-item-icons {
       display: none;
-    }
-    .setting-screen-toolbar-item-icons .available-icon-title {
-      font-weight: bold;
-      margin: 0 0 10px 0;
-      padding: 0;
-    }
-    .setting-screen-toolbar-item-icons ul {
-      margin: 0 0 30px 0;
-      padding: 0;
-    }
-    .setting-screen-toolbar-item-icons ul li {
-      margin: 4px;
-      padding: 0;
-      display: inline-block;
-    }
-    .wp-core-ui .setting-screen-toolbar-item-icons ul li.current button {
-      background: #F49C31;
-      border-color: #F49C31;
-      color: #fff;
-    }
-    .setting-screen-toolbar-item-icons ul li button .dashicons-before:before {
-      padding-top: 3px;
     }
     </style>
     <?php
@@ -1644,7 +1621,7 @@ abstract class MywpAbstractSettingToolbarModule extends MywpAbstractSettingModul
 
       <input type="hidden" class="change-icon-toolbar-item-id" value="" />
 
-      <div class="setting-screen-toolbar-item-icons">
+      <div class="setting-screen-item-icons">
 
         <div class="icons-wp">
 

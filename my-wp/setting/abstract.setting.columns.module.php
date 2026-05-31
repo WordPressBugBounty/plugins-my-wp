@@ -96,7 +96,7 @@ abstract class MywpAbstractSettingColumnsModule extends MywpAbstractSettingModul
 
         <?php _e( 'Columns' , 'my-wp' ); ?>
 
-        <a href="<?php echo esc_url( $list_link ); ?>" class="button button-secondary button-small" id="setting-screen-setting-list-columns-refresh-button">
+        <a href="<?php echo esc_url( $list_link ); ?>" class="button button-secondary" id="setting-screen-setting-list-columns-refresh-button">
           <span class="dashicons dashicons-update"></span>
           <?php _e( 'Refresh Columns' , 'my-wp' ); ?>
         </a>

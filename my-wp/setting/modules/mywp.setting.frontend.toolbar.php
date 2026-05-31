@@ -272,7 +272,7 @@ final class MywpSettingScreenFrontendToolbar extends MywpAbstractSettingToolbarM
     <?php endif; ?>
 
     <p>
-      <a href="<?php echo esc_url( $toolbar_items_link ); ?>" class="button button-secondary button-small" id="setting-screen-setting-frontend-toolbar-item-refresh-button">
+      <a href="<?php echo esc_url( $toolbar_items_link ); ?>" class="button button-secondary" id="setting-screen-setting-frontend-toolbar-item-refresh-button">
         <span class="dashicons dashicons-update"></span>
         <?php _e( 'Refresh Toolbar items' , 'my-wp' ); ?>
       </a>
