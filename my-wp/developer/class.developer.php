@@ -18,13 +18,13 @@ final class MywpDeveloper {
 
   public static function is_debug_item( $debug_item = false ) {
 
-    $called_text = sprintf( '%s::%s( $debug_item )' , __CLASS__ , __FUNCTION__ );
-
-    $debug_item = MywpHelper::sanitize_text( $debug_item );
-
     if( empty( $debug_item ) ) {
 
-      MywpHelper::error_not_found_message( '$debug_item' , $called_text );
+      return false;
+
+    }
+
+    if( ! is_string( $debug_item ) ) {
 
       return false;
 
@@ -47,8 +47,6 @@ final class MywpDeveloper {
     );
 
     if( ! in_array( $debug_item , $debug_items , true ) ) {
-
-      MywpHelper::error_invalid_message( '$debug_item' , '$debug_items' , $called_text );
 
       return false;
 
@@ -128,17 +126,17 @@ final class MywpDeveloper {
 
   public static function debug_action( $action = false ) {
 
-    $called_text = sprintf( '%s::%s( $action )' , __CLASS__ , __FUNCTION__ );
+    if( $action === false ) {
 
-    $action = MywpHelper::sanitize_text( $action );
-
-    if( empty( $action ) ) {
+      $called_text = sprintf( '%s::%s( %s )' , __CLASS__ , __FUNCTION__ , '$action' );
 
       MywpHelper::error_not_found_message( '$action' , $called_text );
 
       return false;
 
     }
+
+    $action = strip_tags( $action );
 
     echo esc_html( sprintf( 'debug_action = %s' , $action ) );
     echo "\n";
@@ -170,17 +168,17 @@ final class MywpDeveloper {
 
   public static function debug_filter( $filter = false ) {
 
-    $called_text = sprintf( '%s::%s( $filter )' , __CLASS__ , __FUNCTION__ );
+    if( $filter === false ) {
 
-    $filter = MywpHelper::sanitize_text( $filter );
-
-    if( empty( $filter ) ) {
+      $called_text = sprintf( '%s::%s( %s )' , __CLASS__ , __FUNCTION__ , '$filter' );
 
       MywpHelper::error_not_found_message( '$filter' , $called_text );
 
       return false;
 
     }
+
+    $filter = strip_tags( $filter );
 
     echo esc_html( sprintf( 'debug_filter = %s' , $filter ) );
     echo "\n";
@@ -211,11 +209,9 @@ final class MywpDeveloper {
 
     global $wp_filter;
 
-    $called_text = sprintf( '%s::%s( $filter_name )' , __CLASS__ , __FUNCTION__ );
-
-    $filter_name = MywpHelper::sanitize_text( $filter_name );
-
     if( empty( $filter_name ) ) {
+
+      $called_text = sprintf( '%s::%s( %s )' , __CLASS__ , __FUNCTION__ , '$filter_name' );
 
       MywpHelper::error_not_found_message( '$filter_name' , $called_text );
 
@@ -300,11 +296,11 @@ final class MywpDeveloper {
 
   public static function get_current_filter() {
 
-    $called_text = sprintf( '%s::%s()' , __CLASS__ , __FUNCTION__ );
-
     $filter = current_filter();
 
     if( empty( $filter ) ) {
+
+      $called_text = sprintf( '%s::%s()' , __CLASS__ );
 
       MywpHelper::error_not_found_message( 'filter' , $called_text );
 
@@ -318,9 +314,9 @@ final class MywpDeveloper {
 
   public static function exists_function( $functions = false ) {
 
-    $called_text = sprintf( '%s::%s( $functions )' , __CLASS__ , __FUNCTION__ );
-
     if( empty( $functions ) ) {
+
+      $called_text = sprintf( '%s::%s( %s )' , __CLASS__ , __FUNCTION__ , '$functions' );
 
       MywpHelper::error_not_found_message( '$functions' , $called_text );
 
@@ -355,9 +351,9 @@ final class MywpDeveloper {
 
   public static function exists_define( $defines = false ) {
 
-    $called_text = sprintf( '%s::%s( $defines )' , __CLASS__ , __FUNCTION__ );
-
     if( empty( $defines ) ) {
+
+      $called_text = sprintf( '%s::%s( %s )' , __CLASS__ , __FUNCTION__ , '$defines' );
 
       MywpHelper::error_not_found_message( '$defines' , $called_text );
 
@@ -406,13 +402,7 @@ final class MywpDeveloper {
 
     }
 
-    $process = array(
-      'microtime' => microtime( true ),
-      'memory_get_usage' => memory_get_usage(),
-      'load_avg' => $load_avg
-    );
-
-    return $process;
+    return array( 'microtime' => microtime( true ) , 'memory_get_usage' => memory_get_usage() , 'load_avg' => $load_avg );
 
   }
 

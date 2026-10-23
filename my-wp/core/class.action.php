@@ -127,9 +127,13 @@ final class MywpAction {
 
   public static function mywp_ajax() {
 
-    if( MywpApi::is_network_manager() ) {
+    if( is_multisite() ) {
 
-      do_action( 'mywp_ajax_network_manager' );
+      if( MywpApi::is_network_manager() ) {
+
+        do_action( 'mywp_ajax_network_manager' );
+
+      }
 
     }
 

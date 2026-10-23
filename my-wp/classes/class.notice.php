@@ -14,19 +14,21 @@ final class MywpNotice {
 
   public function __construct( $user_id = false ) {
 
-    $called_text = sprintf( 'new %s( $user_id )' , __CLASS__ );
-
     if( $user_id === false ) {
 
       $user_id = get_current_user_id();
 
-    }
+    } else {
 
-    $user_id = MywpHelper::sanitize_number( $user_id );
+      $user_id = (int) $user_id;
+
+    }
 
     if( empty( $user_id ) ) {
 
-      MywpHelper::error_not_found_message( '$user_id' , $called_text );
+      $called_text = sprintf( 'new %s( %s )' , __CLASS__ , '$user_id' );
+
+      MywpHelper::error_require_message( '$user_id' , $called_text );
 
       return false;
 
@@ -38,9 +40,9 @@ final class MywpNotice {
 
   public function get_notices() {
 
-    $called_text = sprintf( '(object) %s->%s()' , __CLASS__ , __FUNCTION__ );
+    if( $this->user_id === false ) {
 
-    if( empty( $this->user_id ) ) {
+      $called_text = sprintf( '(object) %s->%s()' , __CLASS__ , __FUNCTION__ );
 
       MywpHelper::error_not_found_message( 'user_id' , $called_text );
 
@@ -86,9 +88,9 @@ final class MywpNotice {
 
   public function add_notice( $notice = false , $type = 'update' ) {
 
-    $called_text = sprintf( '(object) %s->%s( $notice , $type )' , __CLASS__ , __FUNCTION__ );
+    $called_text = sprintf( '(object) %s->%s( %s )' , __CLASS__ , __FUNCTION__ , '$notice' );
 
-    if( empty( $this->user_id ) ) {
+    if( $this->user_id === false ) {
 
       MywpHelper::error_not_found_message( 'user_id' , $called_text );
 
@@ -96,7 +98,7 @@ final class MywpNotice {
 
     }
 
-    if( empty( $notice ) ) {
+    if( $notice === false ) {
 
       MywpHelper::error_not_found_message( '$notice' , $called_text );
 
@@ -104,15 +106,7 @@ final class MywpNotice {
 
     }
 
-    $type = MywpHelper::sanitize_text( $type );
-
-    if( empty( $type ) ) {
-
-      MywpHelper::error_not_found_message( '$type' , $called_text );
-
-      return false;
-
-    }
+    $type = strip_tags( $type );
 
     $notices = $this->get_notices();
 
@@ -136,9 +130,9 @@ final class MywpNotice {
 
   public function update_notice( $notices = false ) {
 
-    $called_text = sprintf( '(object) %s->%s( $notices )' , __CLASS__ , __FUNCTION__ );
+    $called_text = sprintf( '(object) %s->%s( %s )' , __CLASS__ , __FUNCTION__ , '$notices' );
 
-    if( empty( $this->user_id ) ) {
+    if( $this->user_id === false ) {
 
       MywpHelper::error_not_found_message( 'user_id' , $called_text );
 
@@ -162,9 +156,9 @@ final class MywpNotice {
 
   public function delete_notice() {
 
-    $called_text = sprintf( '(object) %s->%s()' , __CLASS__ , __FUNCTION__ );
+    if( $this->user_id === false ) {
 
-    if( empty( $this->user_id ) ) {
+      $called_text = sprintf( '(object) %s->%s()' , __CLASS__ , __FUNCTION__ );
 
       MywpHelper::error_not_found_message( 'user_id' , $called_text );
 

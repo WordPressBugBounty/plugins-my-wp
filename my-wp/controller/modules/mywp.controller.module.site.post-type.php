@@ -50,25 +50,13 @@ final class MywpControllerModuleSitePostType extends MywpControllerAbstractModul
 
     }
 
-    if( empty( $post_type ) ) {
+    if( empty( $post_type ) or empty( $post_type_object ) ) {
 
       return false;
 
     }
 
-    if( empty( $post_type_object ) ) {
-
-      return false;
-
-    }
-
-    if( empty( $post_type_object->cap ) ) {
-
-      return false;
-
-    }
-
-    if( empty( $post_type_object->cap->create_posts ) ) {
+    if( empty( $post_type_object->cap ) or empty( $post_type_object->cap->create_posts ) ) {
 
       return false;
 
@@ -80,9 +68,9 @@ final class MywpControllerModuleSitePostType extends MywpControllerAbstractModul
 
     }
 
-    $excludes = array( 'custom_css' );
+    $exclude = array( 'custom_css' );
 
-    if( in_array( $post_type , $excludes , true ) ) {
+    if( in_array( $post_type , $exclude ) ) {
 
       return false;
 

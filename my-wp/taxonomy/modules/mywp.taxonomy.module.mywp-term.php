@@ -47,9 +47,8 @@ final class MywpTaxonomyModuleMywpTerm extends MywpTaxonomyAbstractModule {
 
     }
 
-    $terms_columns['publish'] = __( 'Publish' , 'default' );
-
-    $terms_columns['draft'] = __( 'Draft' , 'default' );
+    $terms_columns['publish'] = __( 'Publish' );
+    $terms_columns['draft'] = __( 'Draft' );
 
     return $terms_columns;
 
@@ -82,21 +81,19 @@ final class MywpTaxonomyModuleMywpTerm extends MywpTaxonomyAbstractModule {
 
       return false;
 
-    }
-
-    if( is_wp_error( $term ) ) {
+    } elseif( is_wp_error( $term ) ) {
 
       echo $term->get_error_message();
 
     }
 
-    if( ! isset( $_GET['post_type'] ) ) {
+    if( empty( $_GET['post_type'] ) ) {
 
       return false;
 
     }
 
-    $post_type = MywpHelper::sanitize_text( wp_unslash( $_GET['post_type'] ) );
+    $post_type = strip_tags( $_GET['post_type'] );
 
     $post_args = self::get_post_args();
 

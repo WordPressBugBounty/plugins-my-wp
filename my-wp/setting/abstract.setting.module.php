@@ -16,9 +16,9 @@ abstract class MywpAbstractSettingModule {
 
     $class = get_called_class();
 
-    $called_text = sprintf( 'class %s' , $class );
-
     if( empty( static::$id ) ) {
+
+      $called_text = sprintf( 'class %s' , $class );
 
       MywpHelper::error_require_message( '"static protected $id"' , $called_text );
 

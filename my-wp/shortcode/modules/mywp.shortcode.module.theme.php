@@ -16,23 +16,15 @@ final class MywpShortcodeModuleTheme extends MywpShortcodeAbstractModule {
 
   public static function do_shortcode( $atts = false , $content = false , $tag = false ) {
 
-    $called_text = sprintf( '%s::%s( $atts , $content , $tag )' , __CLASS__ , __FUNCTION__ );
+    if( empty( $atts['field'] ) ) {
 
-    $field = false;
-
-    if( ! empty( $atts['field'] ) ) {
-
-      $field = MywpHelper::sanitize_text( $atts['field'] );
-
-    }
-
-    if( empty( $field ) ) {
-
-      MywpHelper::error_not_found_message( '$field' , $called_text );
+      MywpHelper::error_not_found_message( '$atts["field"]' , sprintf( '[%s] shortcode' , self::$id ) );
 
       return $content;
 
     }
+
+    $field = strip_tags( $atts['field'] );
 
     $theme_id = false;
 
@@ -56,7 +48,7 @@ final class MywpShortcodeModuleTheme extends MywpShortcodeAbstractModule {
 
     if( empty( $theme_id ) ) {
 
-      MywpHelper::error_not_found_message( '$theme_id' , $called_text );
+      MywpHelper::error_not_found_message( '$atts["theme"]' , sprintf( '[%s] shortcode' , self::$id ) );
 
       return $content;
 
@@ -78,7 +70,7 @@ final class MywpShortcodeModuleTheme extends MywpShortcodeAbstractModule {
 
     } else {
 
-      MywpHelper::error_not_found_message( '$field' , $called_text );
+      MywpHelper::error_not_found_message( '$atts["field"]' , sprintf( '[%s] shortcode' , self::$id ) );
 
       return $content;
 
