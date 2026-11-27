@@ -20,6 +20,7 @@ final class MywpControllerModuleSiteGeneral extends MywpControllerAbstractModule
 
     $initial_data['disable_file_edit'] = '';
     $initial_data['disable_user_admin'] = '';
+    $initial_data['suppress_early_translation_loading_warnings'] = '';
     $initial_data['disable_php_mailer_version'] = '';
 
     return $initial_data;
@@ -30,6 +31,7 @@ final class MywpControllerModuleSiteGeneral extends MywpControllerAbstractModule
 
     $default_data['disable_file_edit'] = false;
     $default_data['disable_user_admin'] = false;
+    $default_data['suppress_early_translation_loading_warnings'] = false;
     $default_data['disable_php_mailer_version'] = false;
 
     return $default_data;
@@ -45,6 +47,8 @@ final class MywpControllerModuleSiteGeneral extends MywpControllerAbstractModule
     }
 
     self::disable_file_edit();
+
+    add_filter( 'doing_it_wrong_trigger_error' , array( __CLASS__ , 'doing_it_wrong_trigger_error' ) , 10 , 2 );
 
   }
 
@@ -71,6 +75,34 @@ final class MywpControllerModuleSiteGeneral extends MywpControllerAbstractModule
     }
 
     self::after_do_function( __FUNCTION__ );
+
+  }
+
+  public static function doing_it_wrong_trigger_error( $trigger , $function ) {
+
+    if( ! self::is_do_function( __FUNCTION__ ) ) {
+
+      return $trigger;
+
+    }
+
+    $setting_data = self::get_setting_data();
+
+    if( empty( $setting_data['suppress_early_translation_loading_warnings'] ) ) {
+
+      return $trigger;
+
+    }
+
+    if( $function === '_load_textdomain_just_in_time' ) {
+
+      return false;
+
+    }
+
+    self::after_do_function( __FUNCTION__ );
+
+    return $trigger;
 
   }
 
@@ -116,7 +148,7 @@ final class MywpControllerModuleSiteGeneral extends MywpControllerAbstractModule
 
     }
 
-    $current_url = ( is_ssl() ? 'https://' : 'http://' ) . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+    $current_url = urldecode( do_shortcode( '[mywp_url current="1"]' ) );
 
     if( $current_url === user_admin_url() ) {
 

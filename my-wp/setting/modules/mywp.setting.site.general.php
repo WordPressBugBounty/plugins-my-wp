@@ -50,37 +50,55 @@ final class MywpSettingScreenSiteGeneral extends MywpAbstractSettingModule {
     <table class="form-table">
       <tbody>
         <tr>
-          <th><?php _e( 'Disable File Edit' , 'my-wp' ); ?></th>
+          <th><?php echo esc_html( __( 'Disable File Edit' , 'my-wp' ) ); ?></th>
           <td>
             <label>
               <input type="checkbox" name="mywp[data][disable_file_edit]" class="disable_file_edit" value="1" <?php checked( $setting_data['disable_file_edit'] , true ); ?> />
-              <?php _e( 'Disable' , 'my-wp' ); ?>
+              <?php echo esc_html( __( 'Disable' , 'my-wp' ) ); ?>
             </label>
           </td>
         </tr>
         <tr>
-          <th><?php _e( 'Hide PHP X-Mailer version' , 'my-wp' ); ?></th>
+          <th><?php echo esc_html( __( 'Hide PHP X-Mailer version' , 'my-wp' ) ); ?></th>
           <td>
             <label>
               <input type="checkbox" name="mywp[data][disable_php_mailer_version]" class="disable_php_mailer_version" value="1" <?php checked( $setting_data['disable_php_mailer_version'] , true ); ?> />
-              <?php _e( 'Hide' ); ?>
+              <?php echo esc_html( __( 'Hide' , 'default' ) ); ?>
             </label>
             <p>
               <code><?php echo esc_html( self::get_xmailer_header() ); ?></code>
             </p>
           </td>
         </tr>
+        <tr>
+          <th><?php echo esc_html( __( 'Suppress Early Translation Loading Warnings' , 'my-wp' ) ); ?></th>
+          <td>
+            <label>
+              <input type="checkbox" name="mywp[data][suppress_early_translation_loading_warnings]" class="suppress_early_translation_loading_warnings" value="1" <?php checked( $setting_data['suppress_early_translation_loading_warnings'] , true ); ?> />
+              <?php echo esc_html( __( 'Enabled' , 'default' ) ); ?>
+            </label>
+            <p>
+              <code><?php echo esc_html( 'Function _load_textdomain_just_in_time was called <strong>incorrectly</strong>. Translation loading for the <code>xxxx</code> domain was triggered too early.' ); ?></code>
+            </p>
+            <p class="mywp-description">
+              <span class="dashicons dashicons-lightbulb"></span>
+              <?php echo esc_html( __( 'Attempts to suppress early translation loading warnings. Warnings triggered before this plugin is loaded may still be displayed.' , 'my-wp' ) , '' ); ?>
+            </p>
+          </td>
+        </tr>
         <?php if( is_multisite() ) : ?>
+
           <tr>
-            <th><?php _e( 'Disable User Admin' , 'my-wp' ); ?></th>
+            <th><?php echo esc_html( __( 'Disable User Admin' , 'my-wp' ) ); ?></th>
             <td>
               <label>
                 <input type="checkbox" name="mywp[data][disable_user_admin]" class="disable_user_admin" value="1" <?php checked( $setting_data['disable_user_admin'] , true ); ?> />
-                <?php _e( 'Disable' , 'my-wp' ); ?>
+                <?php echo esc_html( __( 'Disable' , 'my-wp' ) ); ?>
               </label>
               <a href="<?php echo esc_url( user_admin_url() ); ?>" target="_blank"><?php echo esc_html( user_admin_url() ); ?></a>
             </td>
           </tr>
+
         <?php endif; ?>
       </tbody>
     </table>
@@ -112,6 +130,12 @@ final class MywpSettingScreenSiteGeneral extends MywpAbstractSettingModule {
     if( ! empty( $formatted_data['disable_php_mailer_version'] ) ) {
 
       $new_formatted_data['disable_php_mailer_version'] = true;
+
+    }
+
+    if( ! empty( $formatted_data['suppress_early_translation_loading_warnings'] ) ) {
+
+      $new_formatted_data['suppress_early_translation_loading_warnings'] = true;
 
     }
 
@@ -151,7 +175,7 @@ final class MywpSettingScreenSiteGeneral extends MywpAbstractSettingModule {
 
       $phpmailer_tmp = $phpmailer;
 
-      if ( ( $phpmailer_tmp instanceof WPMailSMTP\MailCatcherV6 ) ) {
+      if( $phpmailer_tmp instanceof WPMailSMTP\MailCatcherV6 ) {
 
         $class_name = get_class( $phpmailer_tmp );
 
@@ -183,7 +207,7 @@ final class MywpSettingScreenSiteGeneral extends MywpAbstractSettingModule {
 
       if( $is_new_ver ) {
 
-        if ( ! ( $phpmailer instanceof PHPMailer\PHPMailer\PHPMailer ) ) {
+        if( ! $phpmailer instanceof PHPMailer\PHPMailer\PHPMailer ) {
 
           require_once $php_mailer_file_path;
 

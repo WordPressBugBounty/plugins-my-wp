@@ -21,6 +21,7 @@ final class MywpControllerModuleAdminUserEdit extends MywpControllerAbstractModu
     $initial_data['hide_admin_color'] = '';
     $initial_data['hide_comment_shortcuts'] = '';
     $initial_data['hide_toolbar'] = '';
+    $initial_data['hide_infinite_scrolling'] = '';
     $initial_data['hide_language'] = '';
     $initial_data['hide_url'] = '';
     $initial_data['hide_description'] = '';
@@ -41,6 +42,7 @@ final class MywpControllerModuleAdminUserEdit extends MywpControllerAbstractModu
     $default_data['hide_admin_color'] = false;
     $default_data['hide_comment_shortcuts'] = false;
     $default_data['hide_toolbar'] = false;
+    $default_data['hide_infinite_scrolling'] = false;
     $default_data['hide_language'] = false;
     $default_data['hide_url'] = false;
     $default_data['hide_description'] = false;
@@ -75,6 +77,7 @@ final class MywpControllerModuleAdminUserEdit extends MywpControllerAbstractModu
     }
 
     add_action( 'load-profile.php' , array( __CLASS__ , 'load_user_edit' ) , 1000 );
+
     add_action( 'load-user-edit.php' , array( __CLASS__ , 'load_user_edit' ) , 1000 );
 
   }
@@ -90,6 +93,8 @@ final class MywpControllerModuleAdminUserEdit extends MywpControllerAbstractModu
     add_action( 'admin_print_styles' , array( __CLASS__ , 'hide_comment_shortcuts' ) );
 
     add_action( 'admin_print_styles' , array( __CLASS__ , 'hide_toolbar' ) );
+
+    add_action( 'admin_print_styles' , array( __CLASS__ , 'hide_infinite_scrolling' ) );
 
     add_action( 'admin_print_styles' , array( __CLASS__ , 'hide_language' ) );
 
@@ -237,6 +242,34 @@ final class MywpControllerModuleAdminUserEdit extends MywpControllerAbstractModu
 
     <style>
     body.wp-admin .user-admin-bar-front-wrap { display: none; }
+    </style>
+
+    <?php
+
+    self::after_do_function( __FUNCTION__ );
+
+  }
+
+  public static function hide_infinite_scrolling() {
+
+    if( ! self::is_do_function( __FUNCTION__ ) ) {
+
+      return false;
+
+    }
+
+    $setting_data = self::get_setting_data();
+
+    if( empty( $setting_data['hide_infinite_scrolling'] ) ) {
+
+      return false;
+
+    }
+
+    ?>
+
+    <style>
+    body.wp-admin .user-infinite-scrolling-wrap { display: none; }
     </style>
 
     <?php
@@ -433,7 +466,7 @@ final class MywpControllerModuleAdminUserEdit extends MywpControllerAbstractModu
 
     foreach( $setting_data['hide_contact_fields'] as $field_name => $v ) {
 
-      $field_name = strip_tags( $field_name );
+      $field_name = MywpHelper::sanitize_text( $field_name );
 
       printf( 'body.wp-admin .user-%s-wrap { display: none; }' , esc_attr( $field_name ) );
 
