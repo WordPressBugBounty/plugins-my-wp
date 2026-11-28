@@ -4,7 +4,7 @@ Tags: admin, frontend, debug, sidebar, toolbar
 Requires at least: 4.7
 Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 1.29.0
+Stable tag: 1.29.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,10 @@ The demo site is here: [https://playground.wordpress.net/?plugin=my-wp&url=/wp-a
 10. Developer panel on footer.
 
 == Changelog ==
+
+= 1.29.1 2026-11-28 =
+* Added: Display REST API debug information.
+* Fixed: Minor bugs.
 
 = 1.29.0 2026-11-27 =
 * Added: Restrict access to user information via REST API endpoints.

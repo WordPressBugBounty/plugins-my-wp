@@ -23,7 +23,7 @@ final class MywpSettingScreenSiteRestapi extends MywpAbstractSettingModule {
     $setting_screens[ self::$id ] = array(
       'title' => __( 'Rest API' , 'my-wp' ),
       'menu' => self::$menu,
-      'controller' => 'rest_api',
+      'controller' => 'site_rest_api',
     );
 
     return $setting_screens;

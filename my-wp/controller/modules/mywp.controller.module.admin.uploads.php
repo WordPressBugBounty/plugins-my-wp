@@ -32,7 +32,7 @@ final class MywpControllerModuleAdminUploads extends MywpAbstractControllerListM
 
     $default_data['list_columns'] = array();
 
-    $default_data['force_show_list'] = false;
+    $default_data['force_show_list'] = '';
     $default_data['per_page_num'] = '';
     $default_data['hide_add_new'] = false;
     $default_data['hide_search_box'] = false;
@@ -94,6 +94,17 @@ final class MywpControllerModuleAdminUploads extends MywpAbstractControllerListM
 
   }
 
+  public static function get_media_library_modes() {
+
+    $media_library_modes = array(
+      'list' => __( 'List view' , 'default' ),
+      'grid' => __( 'Grid view' , 'default' ),
+    );
+
+    return $media_library_modes;
+
+  }
+
   public static function force_show_list_user_option( $user_option ) {
 
     if( ! self::is_do_function( __FUNCTION__ ) ) {
@@ -101,6 +112,8 @@ final class MywpControllerModuleAdminUploads extends MywpAbstractControllerListM
       return $user_option;
 
     }
+
+    $called_text = sprintf( '%s::%s( $user_option )' , __CLASS__ , __FUNCTION__ );
 
     $setting_data = self::get_setting_data();
 
@@ -110,7 +123,19 @@ final class MywpControllerModuleAdminUploads extends MywpAbstractControllerListM
 
     }
 
-    $user_option = $setting_data['force_show_list'];
+    $force_show_list = MywpHelper::sanitize_text( $setting_data['force_show_list'] );
+
+    $media_library_modes = self::get_media_library_modes();
+
+    if( ! isset( $media_library_modes[ $force_show_list ] ) ) {
+
+      MywpHelper::error_invalid_message( '$force_show_list' , 'isset()' , $called_text );
+
+      return $user_option;
+
+    }
+
+    $user_option = $force_show_list;
 
     self::after_do_function( __FUNCTION__ );
 
@@ -126,9 +151,23 @@ final class MywpControllerModuleAdminUploads extends MywpAbstractControllerListM
 
     }
 
+    $called_text = sprintf( '%s::%s()' , __CLASS__ , __FUNCTION__ );
+
     $setting_data = self::get_setting_data();
 
     if( empty( $setting_data['force_show_list'] ) ) {
+
+      return false;
+
+    }
+
+    $force_show_list = MywpHelper::sanitize_text( $setting_data['force_show_list'] );
+
+    $media_library_modes = self::get_media_library_modes();
+
+    if( ! isset( $media_library_modes[ $force_show_list ] ) ) {
+
+      MywpHelper::error_invalid_message( '$force_show_list' , 'isset()' , $called_text );
 
       return false;
 

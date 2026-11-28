@@ -139,7 +139,7 @@ final class MywpControllerModuleFrontendGeneral extends MywpControllerAbstractMo
 
     if( ! in_array( $x_frame_option , self::get_x_frame_options() , true ) ) {
 
-      MywpHelper::error_invalid_message( '$setting_data["x_frame_option"]' , 'in_array()' , $called_text );
+      MywpHelper::error_invalid_message( '$x_frame_option' , 'in_array()' , $called_text );
 
       return false;
 

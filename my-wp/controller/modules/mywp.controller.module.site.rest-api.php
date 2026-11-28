@@ -12,7 +12,7 @@ if ( ! class_exists( 'MywpControllerModuleSiteRestapi' ) ) :
 
 final class MywpControllerModuleSiteRestapi extends MywpControllerAbstractModule {
 
-  static protected $id = 'rest_api';
+  static protected $id = 'site_rest_api';
 
   public static function mywp_controller_initial_data( $initial_data ) {
 

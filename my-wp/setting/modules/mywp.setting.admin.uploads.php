@@ -303,12 +303,21 @@ final class MywpSettingScreenAdminUploads extends MywpAbstractSettingColumnsModu
           <td>
             <select name="mywp[data][force_show_list]" class="force_show_list">
               <option value=""></option>
-              <option value="list" <?php selected( 'list' , $setting_data['force_show_list'] ); ?>>
-                <?php echo esc_html( __( 'List view' , 'default' ) ); ?>
-              </option>
-              <option value="grid" <?php selected( 'grid' , $setting_data['force_show_list'] ); ?>>
-                <?php echo esc_html( __( 'Grid view' , 'default' ) ); ?>
-              </option>
+              <?php foreach( MywpControllerModuleAdminUploads::get_media_library_modes() as $media_library_mode => $media_library_mode_label ) : ?>
+
+                <?php $selected = false; ?>
+
+                <?php if( $setting_data['force_show_list'] === $media_library_mode ) : ?>
+
+                  <?php $selected = true; ?>
+
+                <?php endif; ?>
+
+                <option value="<?php echo esc_attr( $media_library_mode ); ?>" <?php selected( $selected , true ); ?>>
+                  <?php echo esc_html( $media_library_mode_label ); ?>
+                </option>
+
+              <?php endforeach; ?>
             </select>
           </td>
         </tr>
